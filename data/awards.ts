@@ -9,6 +9,18 @@ export type Award = {
 
 export const awards: Award[] = [
   {
+    name: "2nd Place Winner in uOttawa's Design Day Engineering Pitch Competition",
+    date: "December 2026",
+    givenBy: "Faculty of Engineering, University of Ottawa",
+    description: "Placed 2nd in the Idea Category of the uOttawa Engineering Pitch Competition as part of an interdisciplinary team of five students across engineering and computer science."
+  },
+  {
+    name: "Recognition of Outstanding Achievement and Contributions in 2026's Ceremony of Excellence",
+    date: "November 2026",
+    givenBy: "Faculty of Engineering, University of Ottawa",
+    description: "Recognized for outstanding achievement and contributions, through my involvement with the Computer Science Student Association (CSSA)."
+  },
+  {
     name: "4x Dean's Honour List Recipient",
     date: "Winter 2026, Fall 2025, Winter 2025, Fall 2024",
     givenBy: "Faculty of Engineering, University of Ottawa",
@@ -73,11 +85,11 @@ export const awards: Award[] = [
       "Two-time recipient of the Excellence Award, recognized for maintaining excellent academic averages, a dedicated work ethic, and a continued commitment to learning.",
   },
   {
-    name: "Top 3 in the 2022 Quebec Online Team Regional Contest",
+    name: "3rd Place Winner in the Poetry In Voice Quebec Online Team Regional",
     date: "April 2022",
     givenBy: "Poetry In Voice",
     description:
-      "Secured third place in a provincial team-based competition, demonstrating collaborative excellence and high-level proficiency in expressive communication.",
+      "Placed 3rd in the 2022 Quebec regional of Canada's national poetry recitation competition, performing as part of a 3-person team. Built public speaking and expressive communication skills.",
     url: "https://poetryinvoice.ca/recite/team-regionals/2022",
   },
 ];
