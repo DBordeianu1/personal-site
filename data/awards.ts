@@ -12,7 +12,9 @@ export const awards: Award[] = [
     name: "2nd Place Winner in uOttawa's Design Day Engineering Pitch Competition",
     date: "December 2026",
     givenBy: "Faculty of Engineering, University of Ottawa",
-    description: "Placed 2nd in the Idea Category of the uOttawa Engineering Pitch Competition as part of an interdisciplinary team of five students across engineering and computer science."
+    description: "Placed 2nd in the Idea Category of the uOttawa Engineering Pitch Competition as part of an interdisciplinary team of five students across engineering and computer science.",
+    url: "https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/past-winners",
+    thumbnailSrc: "/awards/design-day-cheque-1280.jpg"
   },
   {
     name: "Recognition of Outstanding Achievement and Contributions in 2026's Ceremony of Excellence",

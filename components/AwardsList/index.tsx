@@ -73,36 +73,43 @@ export function AwardsList({ awards }: Props) {
               )}
             </div>
 
-            {award.url && (
-              <a
-                href={award.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                  award.thumbnailSrc
-                    ? "group relative order-first h-48 w-full overflow-hidden rounded-xl sm:order-last sm:h-auto sm:w-[180px] sm:shrink-0"
-                    : "order-first shrink-0 self-start text-sm text-neutral-400 dark:text-neutral-400 transition-colors hover:text-neutral-800 dark:hover:text-white sm:order-last"
-                }
-              >
-                {award.thumbnailSrc ? (
-                  <>
-                    <Image
-                      src={award.thumbnailSrc}
-                      fill
-                      alt={`${award.name} certificate`}
-                      className="object-cover"
-                      unoptimized
-                      draggable={false}
-                      onContextMenu={(e) => e.preventDefault()}
-                    />
+            {award.thumbnailSrc ? (
+              <div className="relative order-first w-full self-center overflow-hidden rounded-xl sm:order-last sm:w-[280px] sm:shrink-0">
+                {/* width/height are placeholders: h-auto keeps the file's own ratio, so nothing is cropped */}
+                <Image
+                  src={award.thumbnailSrc}
+                  width={1280}
+                  height={1280}
+                  alt={award.name}
+                  className="h-auto w-full"
+                  unoptimized
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                />
+                {award.url && (
+                  <a
+                    href={award.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group absolute inset-0"
+                  >
                     <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-neutral-500/70 px-3 py-1 text-xs text-white/60 backdrop-blur-sm transition-colors duration-200 group-hover:bg-neutral-700/80 group-hover:text-white">
                       View ↗
                     </span>
-                  </>
-                ) : (
-                  "View ↗"
+                  </a>
                 )}
-              </a>
+              </div>
+            ) : (
+              award.url && (
+                <a
+                  href={award.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="order-first shrink-0 self-start text-sm text-neutral-400 dark:text-neutral-400 transition-colors hover:text-neutral-800 dark:hover:text-white sm:order-last"
+                >
+                  View ↗
+                </a>
+              )
             )}
           </div>
         </li>
