@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 import type { Award } from "@/data/awards";
+import { LinkIcon } from "@/components/LinkIcon";
 
 type Props = { awards: Award[] };
 
@@ -94,7 +95,7 @@ export function AwardsList({ awards }: Props) {
                     className="group absolute inset-0"
                   >
                     <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-neutral-500/70 px-3 py-1 text-xs text-white/60 backdrop-blur-sm transition-colors duration-200 group-hover:bg-neutral-700/80 group-hover:text-white">
-                      View ↗
+                      View<LinkIcon />
                     </span>
                   </a>
                 )}
@@ -107,7 +108,7 @@ export function AwardsList({ awards }: Props) {
                   rel="noopener noreferrer"
                   className="order-first shrink-0 self-start text-sm text-neutral-400 dark:text-neutral-400 transition-colors hover:text-neutral-800 dark:hover:text-white sm:order-last"
                 >
-                  View ↗
+                  View<LinkIcon />
                 </a>
               )
             )}

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import type { Project } from "@/data/projects";
+import { LinkIcon } from "@/components/LinkIcon";
 
 type Props = { projects: Project[] };
 
@@ -13,35 +16,36 @@ const REVEAL_STYLE = {
   transition: "none",
 } as const;
 
-function Slideshow({ images, preload }: { images: string[]; preload?: boolean }) {
+function Slideshow({ images, preload, className }: { images: StaticImageData[]; preload?: boolean; className: string }) {
   const [idx, setIdx] = useState(0);
   const prev = () => setIdx((i) => (i - 1 + images.length) % images.length);
   const next = () => setIdx((i) => (i + 1) % images.length);
 
   return (
-    <div className="relative h-56 w-full overflow-hidden rounded-t-2xl border-b border-neutral-200 dark:border-neutral-700 sm:h-auto sm:w-2/5 sm:shrink-0 sm:rounded-t-none sm:rounded-l-2xl sm:border-b-0 sm:border-r">
+    <div className={`relative w-full overflow-hidden ${className}`}>
       <Image
         src={images[idx]}
-        fill
         alt={`Screenshot ${idx + 1}`}
-        className="object-cover"
-        sizes="(max-width: 640px) 100vw, 40vw"
-        unoptimized={images[idx].endsWith(".png")}
+        className="h-auto w-full"
+        sizes="100vw"
+        unoptimized={images[idx].src.endsWith(".png")}
         preload={preload && idx === 0}
       />
       {images.length > 1 && (
         <>
           <button
             onClick={prev}
+            aria-label="Previous image"
             className="absolute left-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 px-3 py-1.5 text-white transition-colors hover:bg-black/60"
           >
-            ←
+            <FontAwesomeIcon icon={faAngleLeft} aria-hidden="true" />
           </button>
           <button
             onClick={next}
+            aria-label="Next image"
             className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 px-3 py-1.5 text-white transition-colors hover:bg-black/60"
           >
-            →
+            <FontAwesomeIcon icon={faAngleRight} aria-hidden="true" />
           </button>
           <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
             {images.map((_, i) => (
@@ -76,12 +80,96 @@ function LinkButton({ href, label, variant = "outline" }: { href: string; label:
       rel="noopener noreferrer"
       className={
         variant === "filled"
-          ? "inline-flex items-center gap-1 rounded-lg bg-neutral-400 dark:bg-neutral-200 px-3 py-1.5 text-sm font-medium text-white dark:text-neutral-600 transition-colors hover:bg-neutral-500 dark:hover:bg-white dark:hover:text-neutral-400"
-          : "inline-flex items-center gap-1 rounded-lg border border-neutral-300 dark:border-neutral-700 dark:bg-neutral-700 px-3 py-1.5 text-sm text-neutral-700 dark:text-white transition-colors hover:border-neutral-500 hover:text-neutral-900 dark:hover:bg-neutral-600 dark:hover:border-neutral-600 dark:hover:text-neutral-100"
+          ? "inline-flex items-center rounded-lg bg-neutral-400 dark:bg-neutral-200 px-3 py-1.5 text-sm font-medium text-white dark:text-neutral-600 transition-colors hover:bg-neutral-500 dark:hover:bg-white dark:hover:text-neutral-400"
+          : "inline-flex items-center rounded-lg border border-neutral-300 dark:border-neutral-700 dark:bg-neutral-700 px-3 py-1.5 text-sm text-neutral-700 dark:text-white transition-colors hover:border-neutral-500 hover:text-neutral-900 dark:hover:bg-neutral-600 dark:hover:border-neutral-600 dark:hover:text-neutral-100"
       }
     >
-      {label} ↗
+      {label}<LinkIcon />
     </a>
+  );
+}
+
+// Share of a featured card's width given to the image when the text sits beside it.
+const IMAGE_SHARE = 0.6;
+
+function FeaturedCard({ project: f }: { project: Project }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const [sideBySide, setSideBySide] = useState(false);
+
+  const images = f.images ?? (f.imageSrc ? [f.imageSrc] : []);
+  // Capping the card at the image's own width means it is never stretched.
+  const maxWidth = images.length ? Math.min(...images.map((image) => image.width)) : undefined;
+  // Width over height of the shortest image, so the text has to fit beside every slide.
+  const ratio = images.length ? Math.max(...images.map((image) => image.width / image.height)) : 0;
+
+  // The text goes beside the image only if it is no taller than the image there,
+  // which avoids both cropping the image and leaving empty strips around it.
+  useEffect(() => {
+    const card = cardRef.current;
+    const text = textRef.current;
+    if (!card || !text || !ratio) return;
+
+    const observer = new ResizeObserver(() => {
+      const width = card.clientWidth;
+      const { style } = text;
+      const previous = { width: style.width, flex: style.flex };
+      style.width = `${width * (1 - IMAGE_SHARE)}px`;
+      style.flex = "none";
+      const textHeight = text.offsetHeight;
+      Object.assign(style, previous);
+      setSideBySide(textHeight <= (width * IMAGE_SHARE) / ratio);
+    });
+
+    observer.observe(card);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [ratio]);
+
+  return (
+    <div
+      ref={cardRef}
+      data-reveal
+      style={{ ...REVEAL_STYLE, maxWidth }}
+      className="mx-auto w-full rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+    >
+      <div className={`flex ${sideBySide ? "flex-row items-center" : "flex-col"}`}>
+        {images.length > 0 && (
+          <div className="shrink-0" style={{ width: sideBySide ? `${IMAGE_SHARE * 100}%` : "100%" }}>
+            <Slideshow images={images} preload className={sideBySide ? "rounded-l-2xl" : "rounded-t-2xl"} />
+          </div>
+        )}
+        <div ref={textRef} className={`flex min-w-0 flex-col gap-4 p-8 ${sideBySide ? "flex-1" : ""}`}>
+        <div className="flex flex-wrap gap-2">
+          <span className="rounded-full bg-[#DDEAF7] dark:bg-[#1A5C9A] px-3 py-1 text-xs font-medium text-[#1A5C9A] dark:text-[#DDEAF7]">
+            Featured
+          </span>
+          {f.teamProject && (
+            <span className="rounded-full bg-[#FFEEAB] dark:bg-[#A8795E] px-3 py-1 text-xs font-medium text-[#A8795E] dark:text-[#FFEEAB]">
+              Team project
+            </span>
+          )}
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">{f.name}</h2>
+          <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-400">{f.period}</p>
+          <p className="mt-1 text-base font-medium text-neutral-700 dark:text-neutral-300">{f.tagline}</p>
+        </div>
+        {f.description && (
+          <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-300">{f.description}</p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {f.techStack.map((tech) => (
+            <TechPill key={tech} label={tech} />
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {f.githubUrl && <LinkButton href={f.githubUrl} label="GitHub" variant="filled" />}
+          {f.liveUrl && <LinkButton href={f.liveUrl} label="Live demo" />}
+        </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -142,47 +230,7 @@ export function ProjectsSection({ projects }: Props) {
 
       {/* Featured — full-width cards, one per featured project */}
       {featured.map((f) => (
-        <div
-          key={f.name}
-          data-reveal
-          style={REVEAL_STYLE}
-          className="rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
-        >
-          <div className={`flex flex-col sm:flex-row sm:items-stretch ${f.imageSrc ? "sm:min-h-[300px]" : ""}`}>
-            {(f.images ?? (f.imageSrc ? [f.imageSrc] : null)) && (
-              <Slideshow images={f.images ?? [f.imageSrc!]} preload />
-            )}
-            <div className="flex flex-1 flex-col justify-center gap-4 p-8">
-              <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#DDEAF7] dark:bg-[#1A5C9A] px-3 py-1 text-xs font-medium text-[#1A5C9A] dark:text-[#DDEAF7]">
-                  Featured
-                </span>
-                {f.teamProject && (
-                  <span className="rounded-full bg-[#FFEEAB] dark:bg-[#A8795E] px-3 py-1 text-xs font-medium text-[#A8795E] dark:text-[#FFEEAB]">
-                    Team project
-                  </span>
-                )}
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">{f.name}</h2>
-                <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-400">{f.period}</p>
-                <p className="mt-1 text-base font-medium text-neutral-700 dark:text-neutral-300">{f.tagline}</p>
-              </div>
-              {f.description && (
-                <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-300">{f.description}</p>
-              )}
-              <div className="flex flex-wrap gap-2">
-                {f.techStack.map((tech) => (
-                  <TechPill key={tech} label={tech} />
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {f.githubUrl && <LinkButton href={f.githubUrl} label="GitHub" variant="filled" />}
-                {f.liveUrl && <LinkButton href={f.liveUrl} label="Live demo" />}
-              </div>
-            </div>
-          </div>
-        </div>
+        <FeaturedCard key={f.name} project={f} />
       ))}
 
       {/* Grid — hover + reveal on the same element */}
@@ -192,18 +240,17 @@ export function ProjectsSection({ projects }: Props) {
             <div
               key={project.name}
               data-reveal
-              style={REVEAL_STYLE}
-              className="flex flex-col sm:flex-row h-full rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+              style={{ ...REVEAL_STYLE, maxWidth: project.imageSrc?.width }}
+              className="mx-auto w-full flex flex-col h-full rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
             >
               {project.imageSrc && (
-                <div className="relative h-48 w-full overflow-hidden rounded-t-2xl border-b border-neutral-200 dark:border-neutral-700 sm:h-auto sm:w-2/5 sm:shrink-0 sm:rounded-t-none sm:rounded-l-2xl sm:border-b-0 sm:border-r">
+                <div className="w-full overflow-hidden rounded-t-2xl">
                   <Image
                     src={project.imageSrc}
-                    fill
                     alt={`${project.name} screenshot`}
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, 20vw"
-                    unoptimized={project.imageSrc.endsWith(".png")}
+                    className="h-auto w-full"
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    unoptimized={project.imageSrc.src.endsWith(".png")}
                   />
                 </div>
               )}

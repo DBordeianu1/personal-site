@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { TrackMeta } from "@/lib/youtube/types";
 import { currentSong } from "@/data/current-song";
+import { LinkIcon } from "@/components/LinkIcon";
 
 const thumbnailUrl = `https://img.youtube.com/vi/${currentSong.youtubeVideoId}/mqdefault.jpg`;
 const youtubeUrl = `https://www.youtube.com/watch?v=${currentSong.youtubeVideoId}`;
@@ -64,7 +65,7 @@ export function CurrentSong() {
             <p className="text-sm italic text-neutral-400">{currentSong.note}</p>
           )}
           <p className="mt-2 text-sm text-neutral-400 transition-colors group-hover:text-neutral-700">
-            Listen on YouTube ↗
+            Listen on YouTube<LinkIcon />
           </p>
         </div>
       </a>
@@ -83,7 +84,7 @@ export function CurrentSong() {
           <p className="mt-3 text-sm italic text-neutral-400 dark:text-neutral-400">{currentSong.note}</p>
         )}
         <p className="mt-2 text-sm text-neutral-400 dark:text-neutral-400 transition-colors group-hover:text-neutral-700 dark:group-hover:text-white">
-          Listen on YouTube ↗
+          Listen on YouTube<LinkIcon />
         </p>
       </div>
     </a>

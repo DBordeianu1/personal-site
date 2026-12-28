@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { WordleHero } from "@/components/WordleHero";
+import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function HeroSection() {
   const [fade, setFade] = useState(false);
@@ -36,7 +38,7 @@ export function HeroSection() {
         className="mt-8 cursor-pointer text-xl italic text-neutral-400 dark:text-neutral-400 transition-colors hover:text-neutral-600 dark:hover:text-neutral-200"
         aria-label="Scroll down"
       >
-        Scroll ↓
+        Scroll <FontAwesomeIcon icon={faArrowDown} className="text-[0.75em]" aria-hidden="true" />
       </button>
     </section>
   );

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { DarkModeProvider } from "@/components/DarkModeProvider";
+import { config } from "@fortawesome/fontawesome-svg-core";
+
+// The stylesheet is imported above, so stop Font Awesome injecting it at runtime
+// (avoids icons flashing at full size on first paint).
+config.autoAddCss = false;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

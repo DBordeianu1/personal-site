@@ -13,7 +13,7 @@ export const awards: Award[] = [
     date: "December 2026",
     givenBy: "Faculty of Engineering, University of Ottawa",
     description: "Placed 2nd in the Idea Category of the uOttawa Engineering Pitch Competition as part of an interdisciplinary team of five students across engineering and computer science.",
-    url: "https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/past-winners",
+    url: "https://www.uottawa.ca/faculty-engineering/centre-entrepreneurship-engineering-design/past-winners#:~:text=The%20Paw%20Unit",
     thumbnailSrc: "/awards/design-day-cheque-1280.jpg"
   },
   {

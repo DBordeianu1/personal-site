@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CurrentSong } from "@/components/CurrentSong";
+import { LinkIcon } from "@/components/LinkIcon";
 
 const NAV_LINKS = [
   { label: "Education", href: "/education" },
@@ -81,7 +82,7 @@ export function FAQ() {
               href={href}
               className="rounded-full bg-[#DDEAF7] dark:bg-[#1A5C9A] px-4 py-1.5 text-sm font-medium text-[#1A5C9A] dark:text-[#DDEAF7] transition-colors hover:bg-[#c8dff2] dark:hover:bg-[#1e6aad]"
             >
-              {label} ↗
+              {label}
             </Link>
           ))}
         </div>
@@ -101,7 +102,7 @@ export function FAQ() {
               badminton), playing board/video games, and taking photos of anything that catches my eye.
             </p>
             <Link href="/gallery" className="mt-2 inline-block text-[#1A5C9A] dark:text-[#DDEAF7] hover:underline">
-              You can check out my photography work here ↗
+              You can check out my photography work here<LinkIcon />
             </Link>
           </div>
           <Image

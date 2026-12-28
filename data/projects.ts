@@ -1,3 +1,15 @@
+import type { StaticImageData } from "next/image";
+
+import cloudGardenEmpty from "@/public/projects/cloud-garden-empty.png";
+import cloudGardenPlant from "@/public/projects/cloud-garden-plant.png";
+import cloudGarden from "@/public/projects/cloud-garden.png";
+import cloudGardenRemove from "@/public/projects/cloud-garden-remove.png";
+import cloudGardenUpdate from "@/public/projects/cloud-garden-update.png";
+import room4u from "@/public/projects/room4u.png";
+import room4uEmployee from "@/public/projects/room4u-employee.png";
+import room4uCustomer from "@/public/projects/room4u-customer.png";
+import room4uRooms from "@/public/projects/room4u-rooms.png";
+
 export type Project = {
   name: string;
   tagline: string;
@@ -5,8 +17,8 @@ export type Project = {
   date: string;         // "YYYY-MM" — used for sorting only
   period: string;       // human-readable date range e.g. "Nov 2025 – Present"
   featured: boolean;    // exactly one project should be featured
-  imageSrc?: string;    // thumbnail used on grid cards
-  images?: string[];    // slideshow images for the featured card
+  imageSrc?: StaticImageData;    // thumbnail used on grid cards
+  images?: StaticImageData[];    // slideshow images for the featured card
   teamProject?: boolean;
   techStack: string[];
   githubUrl?: string;
@@ -21,8 +33,8 @@ export const projects: Project[] = [
   date: "2026-05",         
   period: "November 2025 – Present",    
   featured: true,    
-  imageSrc: "/projects/cloud-garden-empty.png",
-  images: ["/projects/cloud-garden-empty.png", "/projects/cloud-garden-plant.png", "/projects/cloud-garden.png", "/projects/cloud-garden-remove.png", "/projects/cloud-garden-update.png"],
+  imageSrc: cloudGardenEmpty,
+  images: [cloudGardenEmpty, cloudGardenPlant, cloudGarden, cloudGardenRemove, cloudGardenUpdate],
   techStack: [ "Java 17", "Spring Boot", "React", "Docker", "Kubernetes (Minikube)", "Claude Code"],
   githubUrl: "https://github.com/DBordeianu1/CloudGarden",
   },
@@ -34,8 +46,8 @@ export const projects: Project[] = [
   period: "January 2026 – April 2026",    
   featured: true,
   teamProject: true,  
-  imageSrc: "/projects/room4u.png",   
-  images: ["/projects/room4u.png", "/projects/room4u-employee.png", "/projects/room4u-customer.png", "/projects/room4u-rooms.png"],
+  imageSrc: room4u,   
+  images: [room4u, room4uEmployee, room4uCustomer, room4uRooms],
   techStack: ["PostgreSQL", "Java 17", "HTLM/CSS", "Apache Maven & Tomcat", "IntelliJ", "Python", "Git"],
   githubUrl: "https://github.com/DBordeianu1/room4u",
   },
