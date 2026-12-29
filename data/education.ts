@@ -13,7 +13,7 @@ export const educations: Education[] = [
     institution: "University of Ottawa",
     degree: "B.Sc. Computer Science (Co-op)",
     years: "2024 – Present",
-    date: "2028-09",
+    date: "2024-09",
     gpa: { value: "9.9", outOf: "10" },
     courses: [
       "Data Structures and Algorithms",

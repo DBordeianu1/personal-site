@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LinkIcon } from "@/components/LinkIcon";
 import type { Experience } from "@/data/experience";
 
 type Props = { items: Experience[] };
@@ -48,9 +49,24 @@ function Section({ title, items }: { title: string; items: Experience[] }) {
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">{item.title}</h3>
 
               {item.description.length > 0 && (
-                <div className="mt-1.5 space-y-5 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
+                <div className="mt-1.5 *:mb-5 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
                   {item.description.map((line) => (
                     <p key={line}>{line}</p>
+                  ))}
+                </div>
+              )}
+              {item.links && (
+                <div className="mt-2 flex flex-wrap gap-4">
+                  {item.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base text-neutral-400 transition-colors hover:text-neutral-700 dark:hover:text-white"
+                    >
+                      {link.label}<LinkIcon />
+                    </a>
                   ))}
                 </div>
               )}
