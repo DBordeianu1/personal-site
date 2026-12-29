@@ -36,14 +36,14 @@ function Slideshow({ images, preload, className }: { images: StaticImageData[]; 
           <button
             onClick={prev}
             aria-label="Previous image"
-            className="absolute left-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 px-3 py-1.5 text-white transition-colors hover:bg-black/60"
+            className="absolute left-2 top-1/2 -translate-y-1/2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
           >
             <FontAwesomeIcon icon={faAngleLeft} aria-hidden="true" />
           </button>
           <button
             onClick={next}
             aria-label="Next image"
-            className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/40 px-3 py-1.5 text-white transition-colors hover:bg-black/60"
+            className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/60"
           >
             <FontAwesomeIcon icon={faAngleRight} aria-hidden="true" />
           </button>

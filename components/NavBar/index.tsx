@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MoonIcon } from "@heroicons/react/24/outline";
-import { SunIcon } from "@/components/SunIcon";
+import { SunDim } from "lucide-react";
 import { useDarkMode } from "@/components/DarkModeProvider";
 
 const links = [
@@ -33,8 +33,8 @@ export function NavBar() {
             className="-ml-2 p-2 text-neutral-900 dark:text-white cursor-pointer transition-opacity hover:opacity-70"
             aria-label="Toggle dark mode"
           >
-            <MoonIcon className="h-6 w-6 dark:hidden" strokeWidth={2.25} aria-hidden="true" />
-            <SunIcon className="hidden h-6 w-6 dark:block" strokeWidth={2.25} aria-hidden="true" />
+            <MoonIcon className="h-5 w-5 dark:hidden" strokeWidth={2.25} aria-hidden="true" />
+            <SunDim className="-m-0.5 hidden h-6 w-6 dark:block" strokeWidth={2.5} aria-hidden="true" />
           </button>
           <span className="font-semibold tracking-tight text-neutral-900 dark:text-white">
             Daniela Bordeianu

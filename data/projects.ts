@@ -73,7 +73,7 @@ export const projects: Project[] = [
   techStack: [ "Kotlin", "Spring Boot", "Angular", "Docker", "GitHub Actions"],
   },
   {
-  name: "room4u",
+  name: "Room4U",
   tagline: "An E-Hotel Management Service",
   description: `Provides a web-based hotel management platform that allows customers to search and book available rooms across hotels in North America. It enables employees to manage bookings and handle walk-in rentals.`,
   date: "2026-04",         
