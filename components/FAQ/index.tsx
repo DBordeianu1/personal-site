@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { faAngleRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { CurrentSong } from "@/components/CurrentSong";
 import { LinkIcon } from "@/components/LinkIcon";
 
@@ -40,21 +42,12 @@ function Item({ question, id, children }: { question: string; id: string; childr
         onClick={toggle}
         className="flex w-full cursor-pointer items-center gap-3 py-5 text-left text-base font-medium text-neutral-900 dark:text-white transition-colors hover:text-neutral-500 dark:hover:text-neutral-300"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="shrink-0 text-neutral-400 dark:text-neutral-300 transition-transform duration-300"
+        <FontAwesomeIcon
+          icon={faAngleRight}
+          aria-hidden="true"
+          className="shrink-0 text-sm text-neutral-400 dark:text-neutral-300 transition-transform duration-300"
           style={{ transform: open ? "rotate(90deg)" : "rotate(0deg)" }}
-        >
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
+        />
         {question}
       </button>
 

@@ -21,11 +21,11 @@ export type Project = {
   name: string;
   tagline: string;
   description?: string; // longer text shown only on the featured card
-  date: string;         // "YYYY-MM" — used for sorting only
-  period: string;       // human-readable date range e.g. "Nov 2025 – Present"
-  featured: boolean;    // exactly one project should be featured
-  imageSrc?: StaticImageData;    // thumbnail used on grid cards
-  images?: StaticImageData[];    // slideshow images for the featured card
+  date: string; // "YYYY-MM" is used for sorting only
+  period: string; // readable date range e.g. "Nov 2025 – Present"
+  featured: boolean; // multiple projects may be featured when this is true
+  imageSrc?: StaticImageData; // thumbnail used on grid cards
+  images?: StaticImageData[]; // slideshow images for the featured card
   teamProject?: boolean;
   techStack: string[];
   githubUrl?: string;
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   teamProject: true,
   imageSrc: carHms,
   images: [carHms, carHmsHikeMap, carHmsHikes, carHmsGuestProfile],
-  techStack: [ "Kotlin", "Spring Boot", "Angular", "Docker", "IntelliJ", "VS Code"],
+  techStack: [ "Kotlin", "Spring Boot", "Angular", "Docker", "GitHub Actions"],
   },
   {
   name: "room4u",

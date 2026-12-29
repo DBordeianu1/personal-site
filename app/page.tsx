@@ -4,6 +4,8 @@ import { ElevatorPitch } from "@/components/ElevatorPitch";
 import { FAQ } from "@/components/FAQ";
 import { RevealSection } from "@/components/RevealSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { faCopyright } from "@fortawesome/free-regular-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const LANGUAGES = [
   { name: "English",  level: "Native" },
@@ -92,7 +94,7 @@ export default function Home() {
           </RevealSection>
 
           <RevealSection as="div">
-            <p className="mt-10 text-sm text-neutral-400">© Daniela Bordeianu 2026</p>
+            <p className="mt-10 text-sm text-neutral-400"><FontAwesomeIcon icon={faCopyright} className="text-[0.85em]" aria-hidden="false" role="img" aria-label="Copyright" /> Daniela Bordeianu 2026</p>
           </RevealSection>
 
         </div>
