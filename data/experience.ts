@@ -40,8 +40,8 @@ export const experiences: Experience[] = [
     period: "September 2026 – Present",
     date: "2026-09",
     description:
-      ["Added two-day support for uOttawa's Design Day event across the public site, database, and API, with schedules loaded from Google Sheets.", "Eliminated manual payments for cash sales, such as locker rentals, by building a Shopify webhook into MakerRepo." ],
-    category: "work",skills: [ "Ruby on Rails", "React", "TypeScript", "Shopify" ],
+      ["Added two-day support for uOttawa's Design Day event across the public site, database, and API, with schedules loaded from Google Sheets.", "Eliminated manual payments for cash sales, such as locker rentals, by integrating a Shopify webhook into MakerRepo." ],
+    category: "work",skills: ["Ruby on Rails", "React", "TypeScript", "AWS S3", "Shopify"],
     links: [
       { label: "MakerRepo", url: "https://makerepo.com" },
       { label: "Design Day", url: "https://designday.makerepo.com" },
