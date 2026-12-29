@@ -72,14 +72,16 @@ function TechPill({ label }: { label: string }) {
   );
 }
 
-function LinkButton({ href, label, variant = "outline" }: { href: string; label: string; variant?: "outline" | "filled" }) {
+function LinkButton({ href, label, variant = "outline" }: { href: string; label: string; variant?: "outline" | "filled" | "faded" }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={
-        variant === "filled"
+        variant === "faded"
+          ? "inline-flex items-center rounded-lg border border-neutral-200 dark:border-neutral-700 px-3 py-1.5 text-sm text-neutral-400 transition-colors hover:border-neutral-500 hover:text-neutral-900 dark:bg-neutral-700 dark:text-white dark:hover:bg-neutral-600 dark:hover:border-neutral-600 dark:hover:text-neutral-100"
+          : variant === "filled"
           ? "inline-flex items-center rounded-lg bg-neutral-400 dark:bg-neutral-200 px-3 py-1.5 text-sm font-medium text-white dark:text-neutral-600 transition-colors hover:bg-neutral-500 dark:hover:bg-white dark:hover:text-neutral-400"
           : "inline-flex items-center rounded-lg border border-neutral-300 dark:border-neutral-700 dark:bg-neutral-700 px-3 py-1.5 text-sm text-neutral-700 dark:text-white transition-colors hover:border-neutral-500 hover:text-neutral-900 dark:hover:bg-neutral-600 dark:hover:border-neutral-600 dark:hover:text-neutral-100"
       }
@@ -166,6 +168,7 @@ function FeaturedCard({ project: f }: { project: Project }) {
         <div className="flex flex-wrap gap-2">
           {f.githubUrl && <LinkButton href={f.githubUrl} label="GitHub" variant="filled" />}
           {f.liveUrl && <LinkButton href={f.liveUrl} label="Live demo" />}
+          {f.youtubeUrl && <LinkButton href={f.youtubeUrl} label="YouTube" variant="faded" />}
         </div>
         </div>
       </div>
@@ -276,6 +279,7 @@ export function ProjectsSection({ projects }: Props) {
                 <div className="mt-auto flex flex-wrap gap-2">
                   {project.githubUrl && <LinkButton href={project.githubUrl} label="GitHub" variant="filled" />}
                   {project.liveUrl && <LinkButton href={project.liveUrl} label="Live demo" />}
+                  {project.youtubeUrl && <LinkButton href={project.youtubeUrl} label="YouTube" variant="faded" />}
                 </div>
               </div>
             </div>
