@@ -33,6 +33,12 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* The lightbox overlay can't cover the scrollbar gutter, which shows the html
+   background. #141414 is the overlay (black at 92%) over the white page. */
+html:not(.dark):has([data-lightbox]) {
+  background-color: #141414;
+}
+
 body {
   font-family: var(--font-geist-sans), sans-serif;
 }

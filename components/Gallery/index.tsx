@@ -142,6 +142,7 @@ export function Gallery({ photos }: Props) {
 
       {lightboxPhoto && (
         <div
+          data-lightbox
           className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center gap-3 bg-black/92"
           onClick={() => setLightboxPhoto(null)}
         >
