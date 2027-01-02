@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
 import { generate, render } from "@/lib/gallery/index";
@@ -27,6 +27,15 @@ export function Gallery({ photos }: Props) {
   const [containerTop, setContainerTop] = useState(0);
   const prevWidthRef = useRef(0);
   const [lightboxPhoto, setLightboxPhoto] = useState<Photo | null>(null);
+
+  // The lightbox image gets whatever height the caption leaves free
+  const [captionHeight, setCaptionHeight] = useState(0);
+  const captionRef = useCallback((el: HTMLParagraphElement | null) => {
+    if (!el) return;
+    const ro = new ResizeObserver(() => setCaptionHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Measure container width and recompute layout on resize
   useEffect(() => {
@@ -154,17 +163,23 @@ export function Gallery({ photos }: Props) {
             ✕
           </button>
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={lightboxPhoto.src}
-            alt={lightboxPhoto.alt}
-            className="max-h-[90vh] max-w-[90vw] cursor-pointer rounded-2xl object-contain"
-            onClick={() => setLightboxPhoto(null)}
-            onContextMenu={(e) => e.preventDefault()}
-            draggable={false}
-          />
+          {/* Shrink-wraps the image, so the caption is never wider than it */}
+          <div className="flex w-fit flex-col items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.alt}
+              // 90% of the window, less the caption and the gap above it
+              style={{ maxHeight: `calc(90vh - ${captionHeight}px - 0.75rem)` }}
+              className="max-w-[90vw] cursor-pointer rounded-2xl object-contain"
+              onClick={() => setLightboxPhoto(null)}
+              onContextMenu={(e) => e.preventDefault()}
+              draggable={false}
+            />
 
-          <p className="text-sm text-white/50">{lightboxPhoto.alt}</p>
+            {/* w-0 min-w-full: takes the wrapper's width without widening it */}
+            <p ref={captionRef} className="w-0 min-w-full text-center text-sm text-white/50">{lightboxPhoto.alt}</p>
+          </div>
         </div>
       )}
     </>
